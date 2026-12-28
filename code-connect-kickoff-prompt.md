@@ -29,7 +29,7 @@ Workflow (repeat per component):
 10. Log the result in `GUIDELINES.md`'s Code Connect section — what got mapped, any judgment calls, any new gotchas.
 11. Tick the **Code Connect** column for each newly mapped component in the Built table of `docs/library-progress.html` (copy an existing row's check mark markup) and in `COVERAGE.md`. Icons stay "Partial" in their one row.
 
-Currently blocked: `InfoIcon` (local `info` component, node `58:5219`, already wired into Checkbox and RadioButton in Figma) — still hasn't been published, so its mapping push keeps failing. Check `search_design_system` for it first; if it's published now, finish that one before starting anything new.
+Currently blocked: the six org-owned components (Drawer, SystemBadge, GlobalHeader, GlobalFooter, SideNavigation, Table). Their Figma source is in "Core Components Akamai DS" / "Cloud Manager Akamai DS", so each needs a local published copy in `Internal-ADS-library` first (see GUIDELINES.md, Code Connect section, 2026-12-28 entry). `InfoIcon` is no longer blocked (mapped).
 
 Ask me before assuming a Figma property maps to a code prop that doesn't clearly correspond — omit rather than invent, same rule as building the components themselves.
 
