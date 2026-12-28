@@ -23,3 +23,13 @@ Rules for every component, new or changed:
 - Before finishing a component, render it in a test page with
   Tailwind imported before AND after figma-make-bridge/styles.css, at
   1200px and 800px. All four cases must give the same, correct result.
+
+## Releasing
+
+Release notes (`docs/release-notes.html`) head the unpublished version as
+"<version> (planned)", e.g. "0.1.18 (planned)". When you publish a version:
+- Remove " (planned)" from that version's heading in the same change as the
+  version bump. Do it before or with the release commit, not later.
+- The next entry then gets a new "<next version> (planned)" heading above it.
+- Never add entries to a heading whose version is already on npm
+  (`npm view figma-make-bridge version`).

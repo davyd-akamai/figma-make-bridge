@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimePicker — figma-make-bridge</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body data-root="../" data-repo="davyd-akamai/figma-make-bridge" data-page="time-picker">
+  <div id="site-shell">
+    <aside id="site-nav"></aside>
+    <div class="site-main">
+      <header class="page-header">
+        <h1>TimePicker</h1>
+        <p class="docs-lede">A time-of-day field: type a time or open the clock list and pick one. 12-hour or 24-hour display, optional seconds, step sizes and an earliest/latest limit. The value is a plain 24-hour <code>"HH:mm"</code> string.</p>
+        <div class="docs-meta">
+          <span>Figma node <a href="https://www.figma.com/design/BP7Y1Gc9sz2HLrcXFHMFhg/Internal-ADS-library?node-id=159-8721" target="_blank" rel="noopener noreferrer">159:8721</a></span>
+          <span><code class="docs-code">import { TimePicker } from "figma-make-bridge"</code></span>
+          <span><a href="https://github.com/davyd-akamai/figma-make-bridge/blob/main/components/TimePicker.tsx" target="_blank" rel="noopener noreferrer">Source ↗</a></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <section class="docs-section">
+          <h2>States</h2>
+          <p class="docs-section-note">The seven Figma states: Default, Hover (move the mouse over the first field), Focus (click it), Selected, Disabled, Error and Read only.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div data-timepicker-demo data-timepicker-config='{}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"value":"08:15"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"value":"08:15","disabled":true}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"value":"08:15","errorText":"Warning text"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"value":"08:15","readOnly":true}'></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Label, helper text and info icon</h2>
+          <p class="docs-section-note">The label can sit on top or on the left. The info icon sits beside the field and shows a tooltip.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div data-timepicker-demo data-timepicker-config='{"label":"Start time","helperText":"Local time","infoIcon":true,"infoText":"When the maintenance window begins"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"Start time","labelPosition":"left","value":"13:30"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"Start time","value":"13:30","readOnly":true,"infoIcon":true,"infoText":"Set by the schedule"}'></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Typing and validation</h2>
+          <p class="docs-section-note">Type a time in the field's format, for example <code>9:45 pm</code>. Text that isn't a valid time, or is outside the limits, turns the border red and stays until you correct it. Try <code>25:00</code>, or <code>08:00 AM</code> in the business-hours field.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div data-timepicker-demo data-timepicker-config='{"label":"Meeting time"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"Business hours","min":"09:00","max":"17:30","helperText":"Between 9:00 AM and 5:30 PM"}'></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Format, seconds and steps</h2>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div data-timepicker-demo data-timepicker-config='{"label":"24-hour","format":"24h","value":"20:15"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"With seconds","seconds":true,"value":"08:15:30"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"24h + seconds","format":"24h","seconds":true,"value":"20:15:45"}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"Every 30 min","minuteStep":30}'></div>
+              <div data-timepicker-demo data-timepicker-config='{"label":"Every 2 hours","hourStep":2,"minuteStep":60}'></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Props</h2>
+          <table class="docs-props">
+            <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="docs-prop-name">value / defaultValue / onChange</td><td class="docs-prop-type">string | null</td><td>— / null / —</td><td>Always 24-hour <code>"HH:mm"</code> (<code>"HH:mm:ss"</code> with <code>seconds</code>), whatever the display format. <code>null</code> is empty. <code>onChange</code> fires only for a valid time or <code>null</code>.</td></tr>
+              <tr><td class="docs-prop-name">onInvalidInput</td><td class="docs-prop-type">(text: string) =&gt; void</td><td>—</td><td>Fires with the typed text when it isn't a valid time or is outside <code>min</code>/<code>max</code>.</td></tr>
+              <tr><td class="docs-prop-name">format</td><td class="docs-prop-type">"12h" | "24h"</td><td>"12h"</td><td>How the time is shown and typed.</td></tr>
+              <tr><td class="docs-prop-name">seconds</td><td class="docs-prop-type">boolean</td><td>false</td><td>Edit seconds too. The list still offers whole minutes.</td></tr>
+              <tr><td class="docs-prop-name">hourStep / minuteStep</td><td class="docs-prop-type">number</td><td>1 / 15</td><td>Increments of the dropdown list.</td></tr>
+              <tr><td class="docs-prop-name">min / max</td><td class="docs-prop-type">string</td><td>—</td><td>Earliest / latest time, 24-hour <code>"HH:mm"</code>. Times outside are hidden from the list and flagged when typed.</td></tr>
+              <tr><td class="docs-prop-name">placeholder</td><td class="docs-prop-type">string</td><td>"hh:mm"</td><td>Follows <code>format</code> and <code>seconds</code> by default.</td></tr>
+              <tr><td class="docs-prop-name">label / labelPosition</td><td class="docs-prop-type">string / "top" | "left"</td><td>— / "top"</td><td>Omitting <code>label</code> renders no label.</td></tr>
+              <tr><td class="docs-prop-name">helperText / errorText</td><td class="docs-prop-type">string</td><td>—</td><td>helperText is hidden while errorText is shown; errorText also switches the border to error red.</td></tr>
+              <tr><td class="docs-prop-name">infoIcon / infoText / onInfoIconClick</td><td class="docs-prop-type">boolean / string / () =&gt; void</td><td>false</td><td>Shows a tooltip with <code>infoText</code>, same as TextField.</td></tr>
+              <tr><td class="docs-prop-name">disabled / readOnly / required</td><td class="docs-prop-type">boolean</td><td>false</td><td>readOnly renders the time as plain text, with no border or clock.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/tooltip.js"></script>
+  <script src="time-picker.js"></script>
+</body>
+</html>

@@ -36,5 +36,6 @@ Node IDs below are taken from the header comments of the matching component in `
 | `tabs.json` | `Tabs-horizontal` (74:5959) | node from component header; variables not re-verified |
 | `textArea.json` | `Text area` (140:6170) | created from `textField.json`'s identical alias shape; every hex checked against get_variable_defs on 140:6170 (all matched); `resizeIcon` added |
 | `textField.json` | `core_text-field` (47:7385) | node from component header; variables not re-verified |
+| `timePicker.json` | `Time picker` (159:8721) | variables checked via get_variable_defs for Default/Hover/FocusEmpty/Filled/Disabled/Error/ReadOnly (all matched); pre-seeded, `label` and `default.infoIcon` added additively (the `focus` group has no Figma swatch, kept as pre-seeded) |
 
 `global.json`, `light.json` and `dark.json` are the primitive and theme-alias layers, not component sources.

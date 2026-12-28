@@ -52,6 +52,9 @@ export type { TagInputProps, TagInputTag, TagInputOption, TagInputLabelPosition 
 export { default as Select } from "./components/Select";
 export type { SelectProps, SelectOption, SelectLabelPosition } from "./components/Select";
 
+export { default as TimePicker } from "./components/TimePicker";
+export type { TimePickerProps, TimePickerFormat, TimePickerLabelPosition } from "./components/TimePicker";
+
 export { default as Search } from "./components/Search";
 export type { SearchProps } from "./components/Search";
 

@@ -16,6 +16,7 @@ import ProgressBar, { type ProgressBarState } from "../components/ProgressBar";
 import Tag from "../components/Tag";
 import TagInput, { type TagInputTag } from "../components/TagInput";
 import Select, { type SelectOption } from "../components/Select";
+import TimePicker from "../components/TimePicker";
 import Search from "../components/Search";
 import Breadcrumbs, { type BreadcrumbsItem } from "../components/Breadcrumbs";
 import Badge, { type BadgeType, type BadgeColor } from "../components/Badge";
@@ -40,6 +41,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpIcon,
+  ClockIcon,
   Close12Icon,
   CloseIcon,
   CommunityIcon,
@@ -91,6 +93,7 @@ const ALL_ICONS = [
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpIcon,
+  ClockIcon,
   Close12Icon,
   CloseIcon,
   CommunityIcon,
@@ -528,6 +531,47 @@ const REGION_OPTIONS: SelectOption[] = [
   { value: "fr-par", label: "FR, Paris (fr-par)", icon: <NetworkIcon size={16} /> },
   { value: "gb-lon", label: "GB, London (gb-lon)", icon: <NetworkIcon size={16} />, disabled: true },
 ];
+
+function TimePickerSection() {
+  const [controlled, setControlled] = useState<string | null>("08:15");
+  const [lastInvalid, setLastInvalid] = useState<string | null>(null);
+  const [business, setBusiness] = useState<string | null>(null);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <p className="type-label-bold-s">Figma states: Default, Hover (move the mouse over it), Focus (click), Selected, Disabled, Error, Read only</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: 12, border: "1px solid #E5E5EA", alignItems: "flex-start" }}>
+        <TimePicker aria-label="Default" />
+        <TimePicker aria-label="Selected" defaultValue="08:15" />
+        <TimePicker aria-label="Disabled" defaultValue="08:15" disabled />
+        <TimePicker aria-label="Error" defaultValue="08:15" errorText="Warning text" />
+        <TimePicker aria-label="Read only" defaultValue="08:15" readOnly />
+      </div>
+      <p className="type-label-bold-s">Label, helper text, info icon</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: 12, border: "1px solid #E5E5EA", alignItems: "flex-start" }}>
+        <TimePicker label="Start time" helperText="Local time" infoIcon infoText="When the maintenance window begins" />
+        <TimePicker label="Start time" labelPosition="left" defaultValue="13:30" />
+        <TimePicker label="Start time" defaultValue="13:30" readOnly infoIcon infoText="Set by the schedule" />
+        <TimePicker label="Start time" defaultValue="13:30" disabled helperText="Hint text" />
+      </div>
+      <p className="type-label-bold-s">Controlled — value: {controlled === null ? "null" : controlled}. Type e.g. "9:45 pm", or something invalid like "25:00" (red border, onChange does not fire; last invalid text: {lastInvalid ?? "none"})</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: 12, border: "1px solid #E5E5EA", alignItems: "flex-start" }}>
+        <TimePicker label="Controlled" value={controlled} onChange={setControlled} onInvalidInput={setLastInvalid} />
+        <Button variant="secondary" size="small" onClick={() => setControlled("20:15")}>Set 20:15</Button>
+        <Button variant="secondary" size="small" onClick={() => setControlled(null)}>Clear</Button>
+      </div>
+      <p className="type-label-bold-s">Options: 24h, seconds, steps, min/max (09:00–17:30)</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: 12, border: "1px solid #E5E5EA", alignItems: "flex-start" }}>
+        <TimePicker label="24-hour" format="24h" defaultValue="20:15" />
+        <TimePicker label="With seconds" seconds defaultValue="08:15:30" />
+        <TimePicker label="24h + seconds" format="24h" seconds defaultValue="20:15:45" />
+        <TimePicker label="Every 30 min" minuteStep={30} />
+        <TimePicker label="Every 2 hours" hourStep={2} minuteStep={60} />
+        <TimePicker label="Business hours" min="09:00" max="17:30" value={business} onChange={setBusiness} helperText="Between 9:00 AM and 5:30 PM" />
+      </div>
+    </div>
+  );
+}
 
 function SelectSection() {
   const [controlledValue, setControlledValue] = useState<string | null>("item-2");
@@ -1869,6 +1913,10 @@ function PreviewHarness() {
 
           <PreviewSection title="Select">
             <SelectSection />
+          </PreviewSection>
+
+          <PreviewSection title="Time Picker">
+            <TimePickerSection />
           </PreviewSection>
 
           <PreviewSection title="Search">

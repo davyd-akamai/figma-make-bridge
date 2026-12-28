@@ -773,6 +773,20 @@ export function LockIcon(props: IconProps) {
   );
 }
 
+// Figma: clock (node 159:8640, instance inside 159:8721 "Time picker") — 20px, `fill="currentColor"` so
+// the picker can recolor it per state (default/disabled). The export is the same path in every state.
+export function ClockIcon(props: IconProps) {
+  return (
+    <BaseIcon viewBox="0 0 20 20" size={20} {...props}>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M10 1.66668C5.39767 1.66668 1.66671 5.39764 1.66671 10C1.66671 14.6024 5.39767 18.3333 10 18.3333C14.6024 18.3333 18.3334 14.6024 18.3334 10C18.3334 5.39764 14.6024 1.66668 10 1.66668ZM10 3.33334C13.6819 3.33334 16.6667 6.31811 16.6667 10C16.6667 13.6819 13.6819 16.6667 10 16.6667C6.31814 16.6667 3.33337 13.6819 3.33337 10C3.33337 6.31811 6.31814 3.33334 10 3.33334ZM10.4183 7.08332C10.4183 6.62216 10.0444 6.24832 9.58329 6.24832C9.12213 6.24832 8.74829 6.62216 8.74829 7.08332V11.7228L11.237 13.216C11.6325 13.4533 12.1454 13.325 12.3826 12.9296C12.6199 12.5342 12.4917 12.0212 12.0962 11.784L10.4183 10.7772V7.08332Z"
+      />
+    </BaseIcon>
+  );
+}
+
 // Figma: Arrow (node 149:6597, inside "Tooltip" 149:6624, Property 1=Top) — natively 24x4 (not square, so no
 // `size` prop and no BaseIcon), currentColor. Points up; Tooltip rotates it for the other three sides.
 export function TooltipArrowIcon(props: SVGProps<SVGSVGElement>) {

@@ -22,6 +22,7 @@ Read this file before using any component. Then read the file for that component
 | TextArea | Multi-line text input with vertical resize | components/text-area.md |
 | NumericSpinner | Single-number input with up/down chevrons, min/max/step | components/numeric-spinner.md |
 | Select | Single-select dropdown | components/select.md |
+| TimePicker | Time-of-day field with a clock list; type or pick | components/time-picker.md |
 | TagInput | Multi-value entry as removable tags, optional suggestions | components/tag-input.md |
 | Tag | Removable pill chip, also the "+N" overflow chip | components/tag.md |
 | Search | Search box with optional suggestions | components/search.md |
@@ -50,6 +51,7 @@ Icons: foundations/icons.md.
 - Search-style input -> `Search`.
 - A small bounded or stepped number (count, port, quantity) -> `NumericSpinner`.
 - Pick one value from a list -> `Select`.
+- A time of day (start time, schedule, window) -> `TimePicker`. Dates and date ranges have no component yet.
 - Enter several short values (keywords, emails, labels) -> `TagInput`. A lone removable chip -> `Tag`.
 - Pick one option from a visible group -> `RadioButton`.
 - A setting that applies immediately when flipped -> `Switch`.
@@ -88,6 +90,7 @@ Also not available: a mobile navigation drawer, tab content panels, a table tool
 - Never pass raw colors, or `style`/`className` color overrides, to a library component. Customization is never a prop.
 - `infoIcon` on form fields shows a `Tooltip` with `infoText` on hover or keyboard focus. Always pass `infoText`.
 - Form field width: `TextField`, `TextArea`, `NumericSpinner`, `Select`, `TagInput` and `Search` fill 100% of their wrapper. Size the wrapper. Do not let them stretch edge-to-edge.
+  - `TimePicker` is the exception: it is a compact field, 160px wide by default (min 140px, max 200px), and sizes itself. Do not wrap it in a wider box to stretch it.
   - About 400px for a normal single-line field (name, label, short free text).
   - About 160-200px for something short (number, port, short code).
   - Full width only when the content is long (URL, long description).
