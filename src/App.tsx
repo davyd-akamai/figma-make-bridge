@@ -17,6 +17,7 @@ import Tag from "../components/Tag";
 import TagInput, { type TagInputTag } from "../components/TagInput";
 import Select, { type SelectOption } from "../components/Select";
 import TimePicker from "../components/TimePicker";
+import Calendar, { DEFAULT_CALENDAR_PRESETS, type CalendarPreset, type CalendarValue } from "../components/Calendar";
 import Search from "../components/Search";
 import Breadcrumbs, { type BreadcrumbsItem } from "../components/Breadcrumbs";
 import Badge, { type BadgeType, type BadgeColor } from "../components/Badge";
@@ -67,6 +68,7 @@ import {
   ResizeIcon,
   SearchIcon,
   ServerIcon,
+  PopoverArrowIcon,
   SortIcon,
   StatusAlertIcon,
   SuccessFilledIcon,
@@ -119,6 +121,7 @@ const ALL_ICONS = [
   ResizeIcon,
   SearchIcon,
   ServerIcon,
+  PopoverArrowIcon,
   SortIcon,
   StatusAlertIcon,
   SuccessFilledIcon,
@@ -531,6 +534,120 @@ const REGION_OPTIONS: SelectOption[] = [
   { value: "fr-par", label: "FR, Paris (fr-par)", icon: <NetworkIcon size={16} /> },
   { value: "gb-lon", label: "GB, London (gb-lon)", icon: <NetworkIcon size={16} />, disabled: true },
 ];
+
+function isoDay(offsetFromToday: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetFromToday);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function CalendarSection() {
+  const [single, setSingle] = useState<CalendarValue>("2022-12-12");
+  const [range, setRange] = useState<CalendarValue>({ start: "2022-12-29", end: "2023-01-04" });
+  const [monthRange, setMonthRange] = useState<CalendarValue>({ start: "2022-08", end: "2022-11" });
+  const [presetRange, setPresetRange] = useState<CalendarValue>({ start: "2022-12-29", end: "2023-01-04" });
+  const [lastPreset, setLastPreset] = useState<string>("none");
+  const [applied, setApplied] = useState<string>("none");
+  const [bounded, setBounded] = useState<CalendarValue>(null);
+
+  const presets: CalendarPreset[] = DEFAULT_CALENDAR_PRESETS.map((preset) => {
+    const days: Record<string, number> = { "last-day": 1, "last-7-days": 7, "last-30-days": 30, "last-60-days": 60, "last-90-days": 90 };
+    const n = days[preset.id];
+    return n ? { ...preset, value: { start: isoDay(-(n - 1)), end: isoDay(0) } } : preset;
+  });
+
+  const show = (value: CalendarValue) => (typeof value === "string" ? value : value ? `${value.start ?? "-"} → ${value.end ?? "(pick an end)"}` : "none");
+  const box = { display: "flex", flexWrap: "wrap", gap: 24, padding: 12, border: "1px solid #E5E5EA", alignItems: "flex-start" } as const;
+  const col = { display: "flex", flexDirection: "column", gap: 8 } as const;
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <p className="type-label-bold-s">Figma variants: Single day, Days range, Month range, With presets (hover a day, click to pick)</p>
+      <div style={box}>
+        <div style={col}>
+          <Calendar aria-label="Single day" value={single} onChange={setSingle} defaultMonth="2022-12" />
+          <span className="type-label-regular-s">Value: {show(single)}</span>
+        </div>
+        <div style={col}>
+          <Calendar aria-label="Days range" selection="range" value={range} onChange={setRange} defaultMonth="2022-12" />
+          <span className="type-label-regular-s">Value: {show(range)}</span>
+        </div>
+      </div>
+      <div style={box}>
+        <div style={col}>
+          <Calendar aria-label="Month range" selection="range" view="month" value={monthRange} onChange={setMonthRange} defaultMonth="2022-01" />
+          <span className="type-label-regular-s">Value: {show(monthRange)}</span>
+        </div>
+      </div>
+      <div style={box}>
+        <div style={col}>
+          <Calendar
+            aria-label="With presets"
+            selection="range"
+            presets={presets}
+            value={presetRange}
+            onChange={setPresetRange}
+            onPresetSelect={(preset) => setLastPreset(preset.label)}
+            defaultMonth="2022-12"
+          />
+          <span className="type-label-regular-s">
+            Value: {show(presetRange)} · last preset clicked: {lastPreset} (presets with no value only fire the callback)
+          </span>
+        </div>
+      </div>
+      <p className="type-label-bold-s">With presets + time row + Cancel/Apply (Figma 161:12839 in full)</p>
+      <div style={box}>
+        <div style={col}>
+          <Calendar
+            aria-label="With presets and time"
+            selection="range"
+            presets={presets}
+            value={presetRange}
+            onChange={setPresetRange}
+            defaultMonth="2022-12"
+            showTime
+            defaultStartTime="08:15"
+            defaultEndTime="16:45"
+            timeZones={["UTC", "Europe/Warsaw", "America/New_York", "Asia/Tokyo"]}
+            defaultTimeZone="Europe/Warsaw"
+            showActions
+            onApply={(p) => setApplied(JSON.stringify(p))}
+            onCancel={() => setApplied("cancelled")}
+          />
+          <span className="type-label-regular-s">Last Apply/Cancel: {applied}</span>
+        </div>
+        <div style={col}>
+          <Calendar aria-label="Single with time" showTime showActions defaultMonth="2022-12" defaultStartTime="09:00" onApply={(p) => setApplied(JSON.stringify(p))} />
+        </div>
+      </div>
+      <p className="type-label-bold-s">Single month with a range, min/max and a disabled rule (weekends)</p>
+      <div style={box}>
+        <div style={col}>
+          <Calendar
+            aria-label="Bounded"
+            selection="range"
+            months={1}
+            value={bounded}
+            onChange={setBounded}
+            defaultMonth="2022-12"
+            min="2022-12-05"
+            max="2023-01-20"
+            isDisabled={(iso) => {
+              const [y, m, d] = iso.split("-").map(Number);
+              const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+              return weekday === 0 || weekday === 6;
+            }}
+          />
+          <span className="type-label-regular-s">Value: {show(bounded)} (min 2022-12-05, max 2023-01-20, weekends disabled)</span>
+        </div>
+        <div style={col}>
+          <Calendar aria-label="Uncontrolled single" defaultValue="2022-08-15" defaultMonth="2022-08" />
+          <span className="type-label-regular-s">Uncontrolled, no value readout</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function TimePickerSection() {
   const [controlled, setControlled] = useState<string | null>("08:15");
@@ -1917,6 +2034,10 @@ function PreviewHarness() {
 
           <PreviewSection title="Time Picker">
             <TimePickerSection />
+          </PreviewSection>
+
+          <PreviewSection title="Calendar">
+            <CalendarSection />
           </PreviewSection>
 
           <PreviewSection title="Search">

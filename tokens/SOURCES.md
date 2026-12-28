@@ -33,6 +33,7 @@ Node IDs below are taken from the header comments of the matching component in `
 | `tag.json` | `Tag item` (140:6272) | variables checked via get_variable_defs (all matched); pre-seeded, used as-is (`readOnly.background` unused: Figma's read-only tag has no fill) |
 | `tagInput.json` | `Tag input` (140:8688) | variables checked via get_variable_defs (all matched); pre-seeded, `label`/`labelInfoIcon` added additively |
 | `table.json` | `core_table-column` (47:4956) | node from component header; variables not re-verified |
+| `calendar.json` | `Calendar` (161:12843), month/year popovers (167:6338) | variables checked via get_variable_defs on both nodes (all matched); pre-seeded, `elevation.s`, `monthYear.underline` and `popover.*` added additively (no `popover.json` exists) |
 | `tabs.json` | `Tabs-horizontal` (74:5959) | node from component header; variables not re-verified |
 | `textArea.json` | `Text area` (140:6170) | created from `textField.json`'s identical alias shape; every hex checked against get_variable_defs on 140:6170 (all matched); `resizeIcon` added |
 | `textField.json` | `core_text-field` (47:7385) | node from component header; variables not re-verified |

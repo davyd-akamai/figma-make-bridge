@@ -796,3 +796,23 @@ export function TooltipArrowIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+// Figma: angle (node 167:6344, "Corner" of the month/year "Popover" 167:6341/167:6375 in the Calendar) — natively 17x9
+// (not square, so no `size` prop and no BaseIcon). A two-part arrow: a 1px outline (`currentColor`, Figma paints it
+// #D6D6DD) over a filled body (`fill`, default white) that hides the popover's top border where the arrow sits.
+// Points up; Calendar's month/year popovers use it unrotated, centered under the label they belong to.
+export function PopoverArrowIcon({ fill = "#FFFFFF", ...props }: SVGProps<SVGSVGElement> & { fill?: string }) {
+  return (
+    <svg width={17} height={9} viewBox="0 0 17 9.04092" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path
+        d="M0.500001 8.54092L7.7718 0.814635C8.16664 0.395122 8.83336 0.395122 9.2282 0.814635L16.5 8.54092"
+        stroke="currentColor"
+        strokeLinecap="round"
+      />
+      <path
+        d="M0.500001 9.04092L7.7718 1.31464C8.16664 0.895122 8.83336 0.895122 9.2282 1.31464L16.5 9.04092H0.500001Z"
+        fill={fill}
+      />
+    </svg>
+  );
+}

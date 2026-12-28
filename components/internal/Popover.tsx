@@ -20,8 +20,9 @@ export interface PopoverProps {
   anchorRef: RefObject<HTMLElement | null>;
   /** "start" aligns the popover's left edge with the anchor's left edge (Select's listbox);
    * "end" aligns the popover's right edge with the anchor's right edge (TabsHorizontal/Table's
-   * right-aligned menus). Default "start". */
-  align?: "start" | "end";
+   * right-aligned menus); "center" centers the popover on the anchor (Calendar's month/year
+   * pickers, whose arrow points at the label). Not clamped to the viewport. Default "start". */
+  align?: "start" | "end" | "center";
   /** Match the popover's width to the anchor's width (Select's listbox only). */
   matchAnchorWidth?: boolean;
   /** "bottom" (default) opens below the anchor; "top" opens above it (Pagination's footer picker flips
@@ -60,8 +61,9 @@ export default function Popover({
         position: "fixed",
         top: placement === "bottom" ? rect.bottom : undefined,
         bottom: placement === "top" ? window.innerHeight - rect.top : undefined,
-        left: align === "start" ? rect.left : undefined,
+        left: align === "start" ? rect.left : align === "center" ? rect.left + rect.width / 2 : undefined,
         right: align === "end" ? window.innerWidth - rect.right : undefined,
+        transform: align === "center" ? "translateX(-50%)" : undefined,
         width: matchAnchorWidth ? rect.width : undefined,
         zIndex: 1000,
       });

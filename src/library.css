@@ -110,6 +110,44 @@ body {
   background: var(--component-drawer-scrollbar-track, #F7F7FA);
 }
 
+/* Calendar (node 161:12843). The dotted line under the clickable month / year labels: Figma's `Line`
+   is a 1px stroke of 1.889px dashes with 1.889px gaps (half dashes at both ends), drawn here as a
+   gradient so it keeps the exact rhythm at any label width. */
+.fmb-calendar-underline {
+  height: 1px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--component-calendar-monthyear-underline, #0174BC) 0,
+    var(--component-calendar-monthyear-underline, #0174BC) 0.944px,
+    transparent 0.944px,
+    transparent 2.833px,
+    var(--component-calendar-monthyear-underline, #0174BC) 2.833px,
+    var(--component-calendar-monthyear-underline, #0174BC) 3.778px
+  );
+}
+
+/* Calendar year picker (node 167:6375): Figma's 15px track with an 8px thumb inset 3.5px. */
+.fmb-calendar-year-scroll::-webkit-scrollbar {
+  width: 15px;
+}
+.fmb-calendar-year-scroll::-webkit-scrollbar-track {
+  background: var(--component-calendar-popover-scrollbar-track, #F7F7FA);
+}
+.fmb-calendar-year-scroll::-webkit-scrollbar-thumb {
+  background: var(--component-calendar-popover-scrollbar-thumb, #E5E5EA);
+  background-clip: padding-box;
+  border: 3.5px solid transparent;
+  border-radius: 32px;
+}
+/* Chrome and Safari ignore ::-webkit-scrollbar once the standard properties are set, so only Firefox gets them. */
+@supports not selector(::-webkit-scrollbar) {
+  .fmb-calendar-year-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--component-calendar-popover-scrollbar-thumb, #E5E5EA) var(--component-calendar-popover-scrollbar-track, #F7F7FA);
+  }
+}
+
 /* Responsive component classes. Each base value and its tablet (600px) / desktop (960px)
    override live side by side, unlayered and each on a single class, so they never depend on
    stylesheet order. Tailwind utilities like `hidden` + `desktop:block` have equal specificity,

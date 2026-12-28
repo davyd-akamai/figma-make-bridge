@@ -10,11 +10,12 @@ _Last updated: 2026-12-28. Source: local `core-design-system/packages/cds-compon
 |---|---|---|---|
 | badge | [Badge](components/Badge.tsx) |  |  |
 | breadcrumb | [Breadcrumbs](components/Breadcrumbs.tsx) |  |  |
+| calendar | [Calendar](components/Calendar.tsx) |  | ISO-string values (`"YYYY-MM-DD"`, `"YYYY-MM"`); single/range, day/month view, `min`/`max`/`isDisabled`; optional presets list, time row (`TimePicker`s + time zone `Select`) and Cancel/Apply footer; no keyboard grid or today marker |
 | button | [Button](components/Button.tsx) | ✓ | Tertiary / Launch / icon variants held back until Figma has swatches |
 | checkbox | [Checkbox](components/Checkbox.tsx) | ✓ |  |
 | content-panel | [ContentPanel](components/ContentPanel.tsx) |  | Single panel only; no `content-panel-group`, no `stripe` |
 | drawer | [Drawer](components/Drawer.tsx) |  | Right side only |
-| icon | [Icons](components/icons/index.tsx) | Partial | 45 exact-vector icons |
+| icon | [Icons](components/icons/index.tsx) | Partial | 46 exact-vector icons |
 | modal | [Modal](components/Modal.tsx) | ✓ |  |
 | notification-banner | [NotificationBanner](components/NotificationBanner.tsx) | ✓ |  |
 | notification-toast | [Toast](components/Toast.tsx) | ✓ |  |
@@ -40,7 +41,6 @@ Bridge-only (no CDS equivalent, built from Figma; Container is Code Connect ✓)
 
 | Group | CDS component | Status |
 |---|---|---|
-| Date and time | calendar | Not started |
 | Date and time | date-field | Not started |
 | Date and time | date-picker | Not started |
 | Date and time | date-range | Not started |

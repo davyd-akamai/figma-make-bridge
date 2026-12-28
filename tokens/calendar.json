@@ -13,6 +13,42 @@
         "value": "{alias.content.icon.primary.default}",
         "type": "color"
       },
+      "elevation": {
+        "s": {
+          "value": "{alias.elevation.s}",
+          "type": "boxShadow",
+          "description": "Figma Shadow S under the calendar panel"
+        }
+      },
+      "monthYear": {
+        "underline": {
+          "value": "{alias.action.primary.default}",
+          "type": "color",
+          "description": "Dotted line under the clickable month / year labels in the header"
+        }
+      },
+      "popover": {
+        "background": {
+          "value": "{alias.background.normal}",
+          "type": "color",
+          "description": "Figma component/popover/background (month and year pickers)"
+        },
+        "border": {
+          "value": "{alias.border.normal}",
+          "type": "color",
+          "description": "Figma component/popover/border (month and year pickers, incl. the arrow outline)"
+        },
+        "scrollbar": {
+          "track": {
+            "value": "{alias.background.neutral}",
+            "type": "color"
+          },
+          "thumb": {
+            "value": "{alias.background.neutralsubtle}",
+            "type": "color"
+          }
+        }
+      },
       "text": {
         "default": {
           "value": "{alias.content.text.primary.default}",

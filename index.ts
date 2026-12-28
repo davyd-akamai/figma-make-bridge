@@ -55,6 +55,9 @@ export type { SelectProps, SelectOption, SelectLabelPosition } from "./component
 export { default as TimePicker } from "./components/TimePicker";
 export type { TimePickerProps, TimePickerFormat, TimePickerLabelPosition } from "./components/TimePicker";
 
+export { default as Calendar, DEFAULT_CALENDAR_PRESETS } from "./components/Calendar";
+export type { CalendarProps, CalendarSelection, CalendarView, CalendarValue, CalendarRange, CalendarPreset, CalendarApplyPayload } from "./components/Calendar";
+
 export { default as Search } from "./components/Search";
 export type { SearchProps } from "./components/Search";
 

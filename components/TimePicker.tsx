@@ -66,6 +66,8 @@ export interface TimePickerProps {
   readOnly?: boolean;
   required?: boolean;
   id?: string;
+  /** Fill the parent's width instead of the default 160px (min 140, max 200). Use when a layout dictates the width. */
+  fullWidth?: boolean;
   className?: string;
   "aria-label"?: string;
 }
@@ -106,6 +108,7 @@ export default function TimePicker({
   readOnly = false,
   required = false,
   id,
+  fullWidth = false,
   className,
   "aria-label": ariaLabel,
 }: TimePickerProps) {
@@ -269,15 +272,15 @@ export default function TimePicker({
   const labelClass = `type-label-bold-s shrink-0 text-[color:var(--component-timepicker-label,#343438)] ${
     labelPosition === "left" ? "flex h-[34px] items-center" : "block pb-[var(--global-spacing-s8,8px)]"
   }`;
-  const rowClass = `inline-flex max-w-full items-start ${labelPosition === "left" ? "gap-[var(--global-spacing-s12,12px)]" : "flex-col"} ${className ?? ""}`;
+  const rowClass = `${fullWidth ? "flex w-full" : "inline-flex max-w-full"} items-start ${labelPosition === "left" ? "gap-[var(--global-spacing-s12,12px)]" : "flex-col"} ${className ?? ""}`;
   // Figma: 160px wide, min 140, max 200.
-  const columnClass = "w-[160px] min-w-[140px] max-w-[200px]";
+  const columnClass = fullWidth ? "w-full min-w-0" : "w-[160px] min-w-[140px] max-w-[200px]";
 
   if (readOnly) {
     return (
       <div className={rowClass}>
         {label && <span className={labelClass}>{label}</span>}
-        <div className="flex items-start">
+        <div className={`flex items-start ${fullWidth ? "w-full" : ""}`}>
           <div className={`flex h-[34px] items-center pl-[var(--global-spacing-s12,12px)] pr-[var(--global-spacing-s8,8px)] ${columnClass}`}>
             <span className="type-label-regular-s min-w-0 flex-1 truncate text-[color:var(--component-timepicker-readonly-text,#343438)]" aria-label={label ?? ariaLabel}>
               {hasValue ? formatTime(currentSeconds, format, seconds) : ""}
@@ -307,7 +310,7 @@ export default function TimePicker({
           {label}
         </label>
       )}
-      <div className="flex items-start">
+      <div className={`flex items-start ${fullWidth ? "w-full" : ""}`}>
         <div className={columnClass}>
           <div
             ref={fieldRef}

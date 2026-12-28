@@ -43,6 +43,8 @@ Other sizes:
 
 `TooltipArrowIcon` (24x4 arrow used inside `Tooltip`; do not use as a standalone interface icon; no `size` prop)
 
+`PopoverArrowIcon` (17x9 upward arrow used inside `Calendar`'s month/year pickers; do not use as a standalone interface icon; no `size` prop; outline follows `currentColor`, body fill is the `fill` prop, default white)
+
 Extra props:
 
 | Icon | Prop | Type | Default |

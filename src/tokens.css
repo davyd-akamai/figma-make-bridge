@@ -130,6 +130,12 @@
   --component-calendar-background: #FFFFFF;
   --component-calendar-border: #D6D6DD;
   --component-calendar-icon: #3D3D42;
+  --component-calendar-elevation-s: 0px 2px 8px 0px rgba(58,59,63,0.18);
+  --component-calendar-monthyear-underline: #0174BC;
+  --component-calendar-popover-background: #FFFFFF;
+  --component-calendar-popover-border: #D6D6DD;
+  --component-calendar-popover-scrollbar-track: #F7F7FA;
+  --component-calendar-popover-scrollbar-thumb: #E5E5EA;
   --component-calendar-text-default: #343438;
   --component-calendar-text-disabled: #A3A3AB;
   --component-calendar-selecteditem-text: #FFFFFF;
