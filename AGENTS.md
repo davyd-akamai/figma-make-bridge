@@ -51,4 +51,9 @@ Release notes (`docs/release-notes.html`) head the unpublished version as
   version bump. Do it before or with the release commit, not later.
 - The next entry then gets a new "<next version> (planned)" heading above it.
 - Never add entries to a heading whose version is already on npm
-  (`npm view figma-make-bridge version`).
+  (`npm view figma-make-bridge version`). A published version is closed.
+- Before adding any release-note entry, compare the top heading with the
+  version on npm. If the top version is already published, first add a new
+  section above it headed with the next version (published + 1) and
+  "(planned)", and put the entry there. Keep adding to that "(planned)"
+  section until it is published, then repeat.
