@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar — figma-make-bridge</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    /* Docs only: the TimePicker mirror is fixed at 160px; the calendar's time row needs it to fill its 140px slot (the real component uses fullWidth). */
+    .cal-time-slot [data-timepicker-demo] { width: 100%; }
+    .cal-time-slot [data-timepicker-demo] > div { display: flex; width: 100%; }
+    .cal-time-slot [data-timepicker-demo] > div > div:last-child { width: 100%; }
+    .cal-time-slot [class*="w-[160px]"] { width: 100%; min-width: 0; }
+  </style>
+</head>
+<body data-root="../" data-repo="davyd-akamai/figma-make-bridge" data-page="calendar">
+  <div id="site-shell">
+    <aside id="site-nav"></aside>
+    <div class="site-main">
+      <header class="page-header">
+        <h1>Calendar</h1>
+        <p class="docs-lede">An always-visible calendar panel for picking one date, a date range or a month range. One or two months side by side, clickable month and year labels, an optional presets list, and an optional time row (start time, end time, time zone) with Cancel and Apply. Values are plain <code>"YYYY-MM-DD"</code> strings.</p>
+        <div class="docs-meta">
+          <span>Figma node <a href="https://www.figma.com/design/BP7Y1Gc9sz2HLrcXFHMFhg/Internal-ADS-library?node-id=161-12843" target="_blank" rel="noopener noreferrer">161:12843</a></span>
+          <span><code class="docs-code">import { Calendar } from "figma-make-bridge"</code></span>
+          <span><a href="https://github.com/davyd-akamai/figma-make-bridge/blob/main/components/Calendar.tsx" target="_blank" rel="noopener noreferrer">Source ↗</a></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <section class="docs-section">
+          <h2>Single day</h2>
+          <p class="docs-section-note">One month, one date. Hover a day, click to pick it. Click the month or the year to jump straight to another.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div><div data-calendar-demo data-calendar-config='{"selection":"single","value":"2022-12-12","month":"2022-12","ariaLabel":"Single day"}'></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="docs-section">
+          <h2>Days range</h2>
+          <p class="docs-section-note">Two months side by side. The first click sets the start and a band follows the pointer; the second click sets the end. Clicking before the start swaps the two; a third click starts over. Only the outer chevrons show; paging moves both months.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div><div data-calendar-demo data-calendar-config='{"selection":"range","value":{"start":"2022-12-29","end":"2023-01-04"},"month":"2022-12","ariaLabel":"Days range","readout":"cal-range"}'></div><p class="docs-section-note" style="margin-top:12px;">Value: <code class="docs-code" id="cal-range">{"start":"2022-12-29","end":"2023-01-04"}</code></p></div>
+            </div>
+          </div>
+        </section>
+        <section class="docs-section">
+          <h2>Month range</h2>
+          <p class="docs-section-note">Same range behaviour in the month view (<code>view="month"</code>): two years of Jan–Dec. The value is <code>"YYYY-MM"</code>; only the year label opens a picker.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div><div data-calendar-demo data-calendar-config='{"selection":"range","view":"month","value":{"start":"2022-08","end":"2022-11"},"month":"2022-01","ariaLabel":"Month range"}'></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="docs-section">
+          <h2>With presets</h2>
+          <p class="docs-section-note">A presets list on the left. A preset that has dates sets the range (here every "Last N days" ends on 2023-01-04); a preset without dates ("Last hour") only fires <code>onPresetSelect</code>. Picking a date by hand clears the active preset.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div><div data-calendar-demo data-calendar-config='{"selection":"range","value":{"start":"2022-12-29","end":"2023-01-04"},"month":"2022-12","presets":[{"id":"last-hour","label":"Last hour"},{"id":"last-day","label":"Last day","days":1},{"id":"last-7-days","label":"Last 7 days","days":7},{"id":"last-30-days","label":"Last 30 days","days":30},{"id":"last-60-days","label":"Last 60 days","days":60},{"id":"last-90-days","label":"Last 90 days","days":90}],"presetEnd":"2023-01-04","ariaLabel":"With presets"}'></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="docs-section">
+          <h2>With time row and Cancel / Apply</h2>
+          <p class="docs-section-note">The full variant: Start time, End time and Time zone under the grid, then the footer. Apply stays disabled until the range is complete (pick only a start to see it). Props: <code>showTime</code>, <code>timeZones</code>, <code>showActions</code>.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div><div data-calendar-demo data-calendar-config='{"selection":"range","value":{"start":"2022-12-29","end":"2023-01-04"},"month":"2022-12","presets":[{"id":"last-hour","label":"Last hour"},{"id":"last-day","label":"Last day","days":1},{"id":"last-7-days","label":"Last 7 days","days":7},{"id":"last-30-days","label":"Last 30 days","days":30},{"id":"last-60-days","label":"Last 60 days","days":60},{"id":"last-90-days","label":"Last 90 days","days":90}],"presetEnd":"2023-01-04","showTime":true,"startTime":"08:15","endTime":"16:45","timeZones":["UTC","Europe/Warsaw","America/New_York","Asia/Tokyo"],"timeZone":"Europe/Warsaw","showActions":true,"ariaLabel":"With presets and time","readout":"cal-full"}'></div><p class="docs-section-note" style="margin-top:12px;">Last action: <code class="docs-code" id="cal-full-action">none</code></p></div>
+              <div><div data-calendar-demo data-calendar-config='{"selection":"single","value":"2022-12-12","month":"2022-12","showTime":true,"startTime":"09:00","showActions":true,"ariaLabel":"Single with time"}'></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="docs-section">
+          <h2>Min, max and disabled days</h2>
+          <p class="docs-section-note"><code>min</code> / <code>max</code> grey out days outside the window and stop the chevrons at the edge months; <code>isDisabled</code> disables any further day (here weekends). Disabled days can't be picked.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start;">
+              <div><div data-calendar-demo data-calendar-config='{"selection":"range","months":1,"month":"2022-12","min":"2022-12-05","max":"2023-01-20","disableWeekends":true,"ariaLabel":"Bounded"}'></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Props</h2>
+          <p class="docs-section-note">This page is a static mirror of the component; the real one is controlled or uncontrolled like the other fields. It is a panel, not a form field: there is no date input that opens it yet.</p>
+          <table class="docs-props">
+            <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="docs-prop-name">selection</td><td class="docs-prop-type">"single" | "range"</td><td>"single"</td><td>Single takes a <code>string</code> value, range takes <code>{ start, end }</code>.</td></tr>
+              <tr><td class="docs-prop-name">view</td><td class="docs-prop-type">"day" | "month"</td><td>"day"</td><td>Month view shows years of Jan–Dec; values are <code>"YYYY-MM"</code>.</td></tr>
+              <tr><td class="docs-prop-name">months</td><td class="docs-prop-type">1 | 2</td><td>2 for range, else 1</td><td>Panels side by side (years in the month view).</td></tr>
+              <tr><td class="docs-prop-name">value / defaultValue / onChange</td><td class="docs-prop-type">string | { start, end } | null</td><td>— / null / —</td><td><code>"YYYY-MM-DD"</code> strings. In range mode the first click reports <code>end: null</code>.</td></tr>
+              <tr><td class="docs-prop-name">month / defaultMonth / onMonthChange</td><td class="docs-prop-type">string</td><td>— / selection or today / —</td><td>First displayed month, <code>"YYYY-MM"</code>.</td></tr>
+              <tr><td class="docs-prop-name">min / max</td><td class="docs-prop-type">string</td><td>—</td><td><code>"YYYY-MM-DD"</code> or <code>"YYYY-MM"</code>. Outside days are disabled.</td></tr>
+              <tr><td class="docs-prop-name">isDisabled</td><td class="docs-prop-type">(date: string) =&gt; boolean</td><td>—</td><td>Extra per-cell rule; gets <code>"YYYY-MM-DD"</code> (<code>"YYYY-MM"</code> in the month view).</td></tr>
+              <tr><td class="docs-prop-name">presets / presetsTitle</td><td class="docs-prop-type">CalendarPreset[] / string</td><td>— / "Presets"</td><td><code>{ id, label, value? }</code>. Omit <code>value</code> to only fire <code>onPresetSelect</code>. <code>DEFAULT_CALENDAR_PRESETS</code> has Figma's labels, no dates.</td></tr>
+              <tr><td class="docs-prop-name">activePresetId / onPresetSelect</td><td class="docs-prop-type">string | null / (preset) =&gt; void</td><td>— / —</td><td>Controlled active preset.</td></tr>
+              <tr><td class="docs-prop-name">showTime</td><td class="docs-prop-type">boolean</td><td>false</td><td>Start time + End time (range) or one "Time" picker (single).</td></tr>
+              <tr><td class="docs-prop-name">startTime / endTime (+ default*, on*Change)</td><td class="docs-prop-type">string | null</td><td>—</td><td>24-hour <code>"HH:mm"</code>, whatever the display format.</td></tr>
+              <tr><td class="docs-prop-name">timeFormat</td><td class="docs-prop-type">"12h" | "24h"</td><td>"12h"</td><td>Display format of the time pickers.</td></tr>
+              <tr><td class="docs-prop-name">timeZones / timeZone / onTimeZoneChange</td><td class="docs-prop-type">string[] / string | null / (zone) =&gt; void</td><td>— / null / —</td><td>Options of the Time zone select. Omit <code>timeZones</code> for no select. The zone only reports a name; it never shifts dates.</td></tr>
+              <tr><td class="docs-prop-name">showActions / onApply / onCancel</td><td class="docs-prop-type">boolean / (payload) =&gt; void / () =&gt; void</td><td>false / — / —</td><td>Adds the footer. Payload: <code>{ start, end, startTime, endTime, timeZone }</code>. Apply is disabled until the selection is complete.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/tooltip.js"></script>
+  <script src="calendar.js"></script>
+  <script src="time-picker.js"></script>
+  <script src="select.js"></script>
+</body>
+</html>

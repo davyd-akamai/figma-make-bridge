@@ -24,6 +24,17 @@ Rules for every component, new or changed:
   Tailwind imported before AND after figma-make-bridge/styles.css, at
   1200px and 800px. All four cases must give the same, correct result.
 
+## Component done checklist
+
+A component is done only when all of these are in (for the user-approved version):
+- [ ] `components/<Name>.tsx`, exported from `index.ts`, Figma node cited in the header comment.
+- [ ] Labelled section in `src/App.tsx` (new icons also in its import and `ALL_ICONS`).
+- [ ] Browser-verified against the Figma screenshot (console, every state).
+- [ ] `guidelines/components/<name>.md` and its row in `guidelines/components/overview.md`.
+- [ ] `GUIDELINES.md` build entry and roadmap item; `COVERAGE.md` and `docs/library-progress.html` updated; `tokens/SOURCES.md` row.
+- [ ] **Docs-site page** (do not skip, do not treat as optional): `docs/components/<name>.html` + `<name>.js`, a card in `docs/index.html`, an entry in `docs/assets/shell.js`. Once the user approves the component in the preview, build it or ask to build it. Link the release-note entry to it.
+- [ ] Release-note entry (show the draft in chat and wait for confirmation first).
+
 ## Releasing
 
 Release notes (`docs/release-notes.html`) head the unpublished version as
