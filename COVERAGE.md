@@ -14,8 +14,9 @@ _Last updated: 2026-12-28. Source: local `core-design-system/packages/cds-compon
 | button | [Button](components/Button.tsx) | ✓ | Tertiary / Launch / icon variants held back until Figma has swatches |
 | checkbox | [Checkbox](components/Checkbox.tsx) | ✓ |  |
 | content-panel | [ContentPanel](components/ContentPanel.tsx) | ✓ | Single panel only; no `content-panel-group`, no `stripe` |
+| date-picker | [DatePicker](components/DatePicker.tsx) | ✓ | Icon-only trigger (as in Figma/CDS) + `Calendar` panel; single date only, no `has-time`/`display-time-zone` renames (`showTime`/`timeZones`), no `readonly`/`standalone`/`mode`/`tz`/`placement`; panel stays open after a pick (user decision), Apply/Cancel via `showActions`; flips above when short of room |
 | drawer | [Drawer](components/Drawer.tsx) |  | Right side only |
-| icon | [Icons](components/icons/index.tsx) | Partial | 46 exact-vector icons + 12 gradient illustrations (`*Illustration`, for ZeroErrorState); 40 of the 58 Code Connect-mapped (no `star`/`calendar-24` code icon exists) |
+| icon | [Icons](components/icons/index.tsx) | Partial | 47 exact-vector icons + 12 gradient illustrations (`*Illustration`, for ZeroErrorState); 40 of the 58 Code Connect-mapped (no `star` code icon exists) |
 | modal | [Modal](components/Modal.tsx) | ✓ |  |
 | notification-banner | [NotificationBanner](components/NotificationBanner.tsx) | ✓ |  |
 | notification-toast | [Toast](components/Toast.tsx) | ✓ |  |
@@ -43,7 +44,6 @@ Bridge-only (no CDS equivalent, built from Figma; Container is Code Connect ✓)
 | Group | CDS component | Status |
 |---|---|---|
 | Date and time | date-field | Not started |
-| Date and time | date-picker | Not started |
 | Date and time | date-range | Not started |
 | Date and time | date-range-field | Not started |
 

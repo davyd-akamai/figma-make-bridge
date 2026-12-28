@@ -238,6 +238,9 @@
     sync();
   }
 
+  window.FMBDocs = window.FMBDocs || {};
+  window.FMBDocs.createTimePicker = createTimePicker;
+
   document.addEventListener("DOMContentLoaded", function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-timepicker-demo]"), function (el) {
       createTimePicker(el, JSON.parse(el.dataset.timepickerConfig || "{}"));

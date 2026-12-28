@@ -447,6 +447,9 @@
     paint();
   }
 
+  window.FMBDocs = window.FMBDocs || {};
+  window.FMBDocs.createSelect = createSelect;
+
   document.addEventListener("DOMContentLoaded", function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-select-demo]"), function (el) {
       createSelect(el, JSON.parse(el.dataset.selectConfig || "{}"));

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DatePicker — figma-make-bridge</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body data-root="../" data-repo="davyd-akamai/figma-make-bridge" data-page="date-picker">
+  <div id="site-shell">
+    <aside id="site-nav"></aside>
+    <div class="site-main">
+      <header class="page-header">
+        <h1>DatePicker</h1>
+        <p class="docs-lede">A calendar icon button that opens a single-date calendar in a floating panel. It is a trigger, not a field: it shows no date text, so show the picked date next to it yourself. The icon turns blue once a date is set.</p>
+        <div class="docs-meta">
+          <span>Figma node <a href="https://www.figma.com/design/BP7Y1Gc9sz2HLrcXFHMFhg/Internal-ADS-library?node-id=169-7039" target="_blank" rel="noopener noreferrer">169:7039</a></span>
+          <span><code class="docs-code">import { DatePicker } from "figma-make-bridge"</code></span>
+          <span><a href="https://github.com/davyd-akamai/figma-make-bridge/blob/main/components/DatePicker.tsx" target="_blank" rel="noopener noreferrer">Source ↗</a></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <section class="docs-section">
+          <h2>States</h2>
+          <p class="docs-section-note">The five Figma states: Default, Hover (move the mouse over the first icon), Filled (a date is set), Focus (press Tab to the icon, or open the panel) and Disabled.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start; gap:32px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div data-datepicker-demo data-datepicker-config='{"ariaLabel":"Default","readout":"dp-s1","calendar":{"month":"2026-12"}}'></div><span class="type-label-regular-s">Default</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div data-datepicker-demo data-datepicker-config='{"ariaLabel":"Filled","value":"2026-12-12","readout":"dp-s2","calendar":{"month":"2026-12"}}'></div><span class="type-label-regular-s">Filled</span></div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div data-datepicker-demo data-datepicker-config='{"ariaLabel":"Disabled","disabled":true,"readout":"dp-s3"}'></div><span class="type-label-regular-s">Disabled</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Open panel</h2>
+          <p class="docs-section-note">The panel opens under the icon, right-aligned to it. Picking a date does <strong>not</strong> close it and turns the icon blue; Esc, a click outside or the icon closes it. It switches to left-aligned when the icon is too close to the left edge of the screen, and opens above the icon when there is no room below (try this icon after scrolling it to the bottom of the window).</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start; justify-content:flex-end; min-height:340px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div data-datepicker-demo data-datepicker-config='{"ariaLabel":"Choose date","value":"2026-12-12","readout":"dp-o","valueEl":"dp-o-val","calendar":{"month":"2026-12"}}'></div><span class="type-label-regular-s">Value: <code class="docs-code" id="dp-o-val">none</code></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>With time and Cancel / Apply</h2>
+          <p class="docs-section-note">Props <code>showTime</code>, <code>timeZones</code> and <code>showActions</code>. The pick is only a draft until Apply: Apply commits it and closes the panel, Cancel, Esc and an outside click discard it. Apply stays disabled until a date is picked.</p>
+          <div class="docs-demo" style="overflow: visible;">
+            <div class="docs-demo-stage" style="align-items:flex-start; justify-content:flex-end; min-height:480px;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div data-datepicker-demo data-datepicker-config='{"ariaLabel":"With time","readout":"dp-t","valueEl":"dp-t-val","calendar":{"month":"2026-12","showTime":true,"startTime":"09:00","timeZones":["UTC","Europe/Warsaw","America/New_York"],"timeZone":"UTC","showActions":true}}'></div><span class="type-label-regular-s">Applied: <code class="docs-code" id="dp-t-val">none</code></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Props</h2>
+          <p class="docs-section-note">This page is a static mirror of the component. Dates are ISO strings only, single date only; use <code>Calendar</code> for ranges.</p>
+          <table class="docs-props">
+            <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="docs-prop-name">value / defaultValue / onChange</td><td class="docs-prop-type">string | null</td><td>— / null / —</td><td><code>"YYYY-MM-DD"</code>. <code>onChange</code> fires on every pick, or on Apply when <code>showActions</code> is set.</td></tr>
+              <tr><td class="docs-prop-name">open / defaultOpen / onOpenChange</td><td class="docs-prop-type">boolean / boolean / (open) =&gt; void</td><td>— / false / —</td><td>Controls the panel.</td></tr>
+              <tr><td class="docs-prop-name">disabled</td><td class="docs-prop-type">boolean</td><td>false</td><td>Grey icon; the panel can't open.</td></tr>
+              <tr><td class="docs-prop-name">min / max</td><td class="docs-prop-type">string</td><td>—</td><td><code>"YYYY-MM-DD"</code>. Days outside are disabled.</td></tr>
+              <tr><td class="docs-prop-name">isDisabled</td><td class="docs-prop-type">(date: string) =&gt; boolean</td><td>—</td><td>Return <code>true</code> to disable a day.</td></tr>
+              <tr><td class="docs-prop-name">defaultMonth</td><td class="docs-prop-type">string</td><td>month of the value, else this month</td><td><code>"YYYY-MM"</code>.</td></tr>
+              <tr><td class="docs-prop-name">showTime / timeFormat / timeZones</td><td class="docs-prop-type">boolean / "12h" | "24h" / string[]</td><td>false / "12h" / —</td><td>Adds the time row, optionally with a time zone select.</td></tr>
+              <tr><td class="docs-prop-name">showActions / onApply / onCancel</td><td class="docs-prop-type">boolean / (payload) =&gt; void / () =&gt; void</td><td>false / — / —</td><td>Adds Cancel / Apply. Payload: <code>{ start, end, startTime, endTime, timeZone }</code>; <code>start</code> is the date.</td></tr>
+              <tr><td class="docs-prop-name">aria-label</td><td class="docs-prop-type">string</td><td>"Choose date"</td><td>Name of the icon button.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+  <span hidden id="dp-s1"></span><span hidden id="dp-s1-action"></span>
+  <span hidden id="dp-s2"></span><span hidden id="dp-s2-action"></span>
+  <span hidden id="dp-s3"></span><span hidden id="dp-s3-action"></span>
+  <span hidden id="dp-o"></span><span hidden id="dp-o-action"></span>
+  <span hidden id="dp-t"></span><span hidden id="dp-t-action"></span>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/tooltip.js"></script>
+  <script src="calendar.js"></script>
+  <script src="time-picker.js"></script>
+  <script src="select.js"></script>
+  <script src="date-picker.js"></script>
+</body>
+</html>

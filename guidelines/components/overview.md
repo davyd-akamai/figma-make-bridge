@@ -22,6 +22,7 @@ Read this file before using any component. Then read the file for that component
 | TextArea | Multi-line text input with vertical resize | components/text-area.md |
 | NumericSpinner | Single-number input with up/down chevrons, min/max/step | components/numeric-spinner.md |
 | Select | Single-select dropdown | components/select.md |
+| DatePicker | Calendar icon button that opens a single-date calendar panel | components/date-picker.md |
 | TimePicker | Time-of-day field with a clock list; type or pick | components/time-picker.md |
 | Calendar | Always-visible calendar panel: single date, date range or month range; optional presets list, time row (start/end time, time zone) and Cancel/Apply | components/calendar.md |
 | TagInput | Multi-value entry as removable tags, optional suggestions | components/tag-input.md |

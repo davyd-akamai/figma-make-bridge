@@ -21,6 +21,7 @@
     { id: "select", label: "Select", href: "components/select.html" },
     { id: "time-picker", label: "TimePicker", href: "components/time-picker.html" },
     { id: "calendar", label: "Calendar", href: "components/calendar.html" },
+    { id: "date-picker", label: "DatePicker", href: "components/date-picker.html" },
     { id: "search", label: "Search", href: "components/search.html" },
     { id: "checkbox", label: "Checkbox", href: "components/checkbox.html" },
     { id: "content-panel", label: "ContentPanel", href: "components/content-panel.html" },

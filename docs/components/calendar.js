@@ -425,6 +425,10 @@
     paint();
   }
 
+  // Lets date-picker.js mount a fresh calendar each time its panel opens.
+  window.FMBDocs = window.FMBDocs || {};
+  window.FMBDocs.createCalendar = createCalendar;
+
   document.addEventListener("DOMContentLoaded", function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-calendar-demo]"), function (el) {
       createCalendar(el, JSON.parse(el.dataset.calendarConfig || "{}"));

@@ -204,6 +204,11 @@
   --component-contentpanel-text: #343438;
   --component-contentpanel-divider: #D6D6DD;
   --component-contentpanel-icon: #3D3D42;
+  --component-datepicker-default-icon: #3D3D42;
+  --component-datepicker-hover-icon: #009CDE;
+  --component-datepicker-filled-icon: #0174BC;
+  --component-datepicker-disabled-icon: #A3A3AB;
+  --component-datepicker-focus-icon: #0174BC;
   --component-drawer-background: #FFFFFF;
   --component-drawer-text: #343438;
   --component-drawer-icon-default: #3D3D42;

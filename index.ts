@@ -111,3 +111,6 @@ export * from "./components/icons";
 
 export { default as ZeroErrorState, ZERO_ERROR_STATE_ILLUSTRATIONS } from "./components/ZeroErrorState";
 export type { ZeroErrorStateProps, ZeroErrorStateIllustrationName } from "./components/ZeroErrorState";
+
+export { default as DatePicker } from "./components/DatePicker";
+export type { DatePickerProps } from "./components/DatePicker";

@@ -5,7 +5,7 @@ Time-of-day field with a clock list. The user types a time or picks one from the
 ## When to use / when not to use
 
 - Use to pick a time of day: start time, schedule, maintenance window, cut-off.
-- Do NOT use it for a date or a date range. Use `Calendar` (components/calendar.md) to pick dates; for a date range with times use its `showTime` option instead of composing pickers yourself. There is no date input field that opens a calendar yet. Do not fake one with `TextField` or `Select`.
+- Do NOT use it for a date or a date range. Use `Calendar` (components/calendar.md) to pick dates; for a date range with times use its `showTime` option instead of composing pickers yourself. For a calendar icon button that opens a single-date calendar, use `DatePicker` (components/date-picker.md). There is no date input field yet. Do not fake one with `TextField` or `Select`.
 - For a duration or a plain count (minutes, hours), use `NumericSpinner` (components/numeric-spinner.md).
 - For a short fixed list of named options ("Morning", "Evening"), use `Select` (components/select.md).
 

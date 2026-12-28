@@ -18,6 +18,7 @@ import TagInput, { type TagInputTag } from "../components/TagInput";
 import Select, { type SelectOption } from "../components/Select";
 import TimePicker from "../components/TimePicker";
 import ZeroErrorState, { ZERO_ERROR_STATE_ILLUSTRATIONS, type ZeroErrorStateIllustrationName } from "../components/ZeroErrorState";
+import DatePicker from "../components/DatePicker";
 import Calendar, { DEFAULT_CALENDAR_PRESETS, type CalendarPreset, type CalendarValue } from "../components/Calendar";
 import Search from "../components/Search";
 import Breadcrumbs, { type BreadcrumbsItem } from "../components/Breadcrumbs";
@@ -35,6 +36,7 @@ import {
   ArrowLeftIcon,
   BellIcon,
   BucketIcon,
+  CalendarIcon,
   CaretFilledIcon,
   CaretIcon,
   CheckIcon,
@@ -100,6 +102,7 @@ const ALL_ICONS = [
   ArrowLeftIcon,
   BellIcon,
   BucketIcon,
+  CalendarIcon,
   CaretFilledIcon,
   CaretIcon,
   CheckIcon,
@@ -628,6 +631,37 @@ function isoDay(offsetFromToday: number): string {
   const d = new Date();
   d.setDate(d.getDate() + offsetFromToday);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function DatePickerSection() {
+  const [picked, setPicked] = useState<string | null>("2026-12-12");
+  const [applied, setApplied] = useState<string>("none");
+  const row = { display: "flex", flexWrap: "wrap", gap: 24, padding: 12, border: "1px solid #E5E5EA", alignItems: "flex-start" } as const;
+  const col = { display: "flex", flexDirection: "column", gap: 8, alignItems: "center" } as const;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <p className="type-label-bold-s">Figma states: Default, Hover (hover it), Filled, Focus (Tab to it or open it), Disabled</p>
+      <div style={row}>
+        <div style={col}><DatePicker aria-label="Default" /><span className="type-label-regular-s">Default</span></div>
+        <div style={col}><DatePicker aria-label="Filled" defaultValue="2026-12-12" /><span className="type-label-regular-s">Filled</span></div>
+        <div style={col}><DatePicker aria-label="Disabled" disabled /><span className="type-label-regular-s">Disabled</span></div>
+      </div>
+      <p className="type-label-bold-s">Open panel (stays open after a pick; Esc, outside click or the icon closes it)</p>
+      <div style={{ ...row, minHeight: 360, justifyContent: "flex-end" }}>
+        <div style={col}>
+          <DatePicker aria-label="Controlled" value={picked} onChange={setPicked} />
+          <span className="type-label-regular-s">Value: {picked ?? "none"}</span>
+        </div>
+      </div>
+      <p className="type-label-bold-s">With time + Cancel / Apply (committed only on Apply)</p>
+      <div style={{ ...row, minHeight: 440, justifyContent: "flex-end" }}>
+        <div style={col}>
+          <DatePicker aria-label="With time" showTime showActions timeZones={["UTC", "Europe/Warsaw"]} onApply={(p) => setApplied(JSON.stringify(p))} />
+          <span className="type-label-regular-s">Applied: {applied}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function CalendarSection() {
@@ -2131,6 +2165,9 @@ function PreviewHarness() {
 
           <PreviewSection title="Calendar">
             <CalendarSection />
+          </PreviewSection>
+          <PreviewSection title="Date Picker">
+            <DatePickerSection />
           </PreviewSection>
 
           <PreviewSection title="Search">
