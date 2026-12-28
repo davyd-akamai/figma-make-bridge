@@ -108,3 +108,6 @@ export { default as DefaultCmPageTemplate } from "./templates/DefaultCmPageTempl
 export type { DefaultCmPageTemplateProps } from "./templates/DefaultCmPageTemplate";
 
 export * from "./components/icons";
+
+export { default as ZeroErrorState, ZERO_ERROR_STATE_ILLUSTRATIONS } from "./components/ZeroErrorState";
+export type { ZeroErrorStateProps, ZeroErrorStateIllustrationName } from "./components/ZeroErrorState";

@@ -35,6 +35,7 @@
     { id: "notification-banner", label: "NotificationBanner", href: "components/notification-banner.html" },
     { id: "toast", label: "Toast", href: "components/toast.html" },
     { id: "tooltip", label: "Tooltip", href: "components/tooltip.html" },
+    { id: "zero-error-state", label: "ZeroErrorState", href: "components/zero-error-state.html" },
     { id: "icons", label: "Icons", href: "components/icons.html" },
   ];
 

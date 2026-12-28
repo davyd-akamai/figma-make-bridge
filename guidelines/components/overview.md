@@ -37,6 +37,7 @@ Read this file before using any component. Then read the file for that component
 | NotificationBanner | Inline status message with optional action and dismiss | components/notification-banner.md |
 | Toast | Floating bottom-right notification, auto-dismisses after 5s | components/toast.md |
 | Tooltip | Short hover/focus label on a control | components/tooltip.md |
+| ZeroErrorState | Empty-area or error message with optional illustration, text and buttons | components/zero-error-state.md |
 
 Icons: foundations/icons.md.
 
@@ -68,6 +69,7 @@ Icons: foundations/icons.md.
 - Brief floating feedback after an action (auto-dismisses) -> `Toast`.
 - How far along a measurable task is (deploy, upload, job) -> `ProgressBar`. There is no spinner or indeterminate bar.
 - Short label or hint on hover/focus of a control (icon-only buttons, info icons) -> `Tooltip`.
+- An empty list, no search results, a load failure or no access, for a whole area -> `ZeroErrorState`.
 
 ## Components that do NOT exist yet
 

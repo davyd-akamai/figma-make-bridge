@@ -17,6 +17,7 @@ import Tag from "../components/Tag";
 import TagInput, { type TagInputTag } from "../components/TagInput";
 import Select, { type SelectOption } from "../components/Select";
 import TimePicker from "../components/TimePicker";
+import ZeroErrorState, { ZERO_ERROR_STATE_ILLUSTRATIONS, type ZeroErrorStateIllustrationName } from "../components/ZeroErrorState";
 import Calendar, { DEFAULT_CALENDAR_PRESETS, type CalendarPreset, type CalendarValue } from "../components/Calendar";
 import Search from "../components/Search";
 import Breadcrumbs, { type BreadcrumbsItem } from "../components/Breadcrumbs";
@@ -77,6 +78,18 @@ import {
   UserIcon,
   WarningFilledIcon,
   WarningOutlineIcon,
+  BucketIllustration,
+  DocumentAddIllustration,
+  DocumentErrorIllustration,
+  EmptyCloudIllustration,
+  ErrorCloudIllustration,
+  NotificationsIllustration,
+  SearchNarrowIllustration,
+  SearchWideIllustration,
+  TableAddIllustration,
+  TableErrorIllustration,
+  ZeroActivityNarrowIllustration,
+  ZeroActivityWideIllustration,
 } from "../components/icons";
 
 // Internal preview/demo harness only — not part of the shipped component library.
@@ -130,7 +143,83 @@ const ALL_ICONS = [
   UserIcon,
   WarningFilledIcon,
   WarningOutlineIcon,
+  BucketIllustration,
+  DocumentAddIllustration,
+  DocumentErrorIllustration,
+  EmptyCloudIllustration,
+  ErrorCloudIllustration,
+  NotificationsIllustration,
+  SearchNarrowIllustration,
+  SearchWideIllustration,
+  TableAddIllustration,
+  TableErrorIllustration,
+  ZeroActivityNarrowIllustration,
+  ZeroActivityWideIllustration,
 ];
+
+function ZeroErrorStateSection() {
+  const [last, setLast] = useState("");
+  const names = Object.keys(ZERO_ERROR_STATE_ILLUSTRATIONS) as ZeroErrorStateIllustrationName[];
+  const frame = { border: "1px solid #E5E5EA", display: "flex", justifyContent: "center" } as const;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16, padding: 12, border: "1px solid #E5E5EA" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 16 }}>
+        <div style={frame}>
+          <ZeroErrorState
+            illustration="errorCloud"
+            title="Unable to load instances"
+            description="Check your connection and try again."
+            actions={
+              <>
+                <Button variant="secondary" onClick={() => setLast("Cancel")}>Cancel</Button>
+                <Button onClick={() => setLast("Retry")}>Retry</Button>
+              </>
+            }
+          />
+        </div>
+        <div style={frame}>
+          <ZeroErrorState
+            illustration="emptyCloud"
+            title="No instances yet"
+            description={
+              <>
+                Instances you create will appear here. <a href="#zero-error">Learn how to create one</a>
+              </>
+            }
+          />
+        </div>
+        <div style={frame}>
+          <ZeroErrorState
+            illustration={null}
+            title="No records yet"
+            description="Create a record to get started."
+            actions={<Button onClick={() => setLast("Create record")}>Create record</Button>}
+          />
+        </div>
+        <div style={frame}>
+          <ZeroErrorState illustration={null} title="No results" description="Try a different search term or clear your filters." />
+        </div>
+        <div style={frame}>
+          <ZeroErrorState
+            illustration="searchWide"
+            title="No matching buckets"
+            description="Try a different search term."
+            actions={<Button size="small" variant="secondary" onClick={() => setLast("Clear filters (small)")}>Clear filters</Button>}
+          />
+        </div>
+      </div>
+      <div style={{ fontSize: 12, color: "#696970" }}>Last action: {last || "none"}</div>
+      <h3 className="type-heading-s" style={{ margin: 0 }}>All 12 illustrations</h3>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 8 }}>
+        {names.map((name) => (
+          <div key={name} style={frame}>
+            <ZeroErrorState illustration={name} title={name} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function PaginationDemos() {
   const [tablePage, setTablePage] = useState(1);
@@ -2034,6 +2123,10 @@ function PreviewHarness() {
 
           <PreviewSection title="Time Picker">
             <TimePickerSection />
+          </PreviewSection>
+
+          <PreviewSection title="Zero Error State">
+            <ZeroErrorStateSection />
           </PreviewSection>
 
           <PreviewSection title="Calendar">

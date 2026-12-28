@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroErrorState — figma-make-bridge</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body data-root="../" data-repo="davyd-akamai/figma-make-bridge" data-page="zero-error-state">
+  <div id="site-shell">
+    <aside id="site-nav"></aside>
+    <div class="site-main">
+      <header class="page-header">
+        <h1>ZeroErrorState</h1>
+        <p class="docs-lede">Centered message for an area with nothing to show: an empty list, no search results, a load failure or no access. An optional illustration, a title, a description and an optional row of buttons. The four Figma types come from content, not a prop: set <code>illustration</code> or pass <code>null</code> for text only, and pass <code>actions</code> or leave it out. It has no background of its own, so place it inside a Container or other surface.</p>
+        <div class="docs-meta">
+          <span>Figma nodes <a href="https://www.figma.com/design/BP7Y1Gc9sz2HLrcXFHMFhg/Internal-ADS-library?node-id=151-7910" target="_blank" rel="noopener noreferrer">151:7910</a> (component), <a href="https://www.figma.com/design/BP7Y1Gc9sz2HLrcXFHMFhg/Internal-ADS-library?node-id=151-7787" target="_blank" rel="noopener noreferrer">151:7787</a> (illustrations)</span>
+          <span><code class="docs-code">import { ZeroErrorState } from "figma-make-bridge"</code></span>
+          <span><a href="https://github.com/davyd-akamai/figma-make-bridge/blob/main/components/ZeroErrorState.tsx" target="_blank" rel="noopener noreferrer">Source ↗</a></span>
+        </div>
+      </header>
+
+      <div class="page-body">
+        <section class="docs-section">
+          <h2>Layouts</h2>
+          <p class="docs-section-note">Illustration with actions, illustration without actions, text with actions and text without actions. Links inside the description take the link color. Buttons are the real <a href="button.html">Button</a>; large is the default and a consumer can pass <code>size="small"</code>.</p>
+          <div class="docs-demo">
+            <div class="docs-demo-stage" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:stretch;" data-zes-layouts></div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Illustrations</h2>
+          <p class="docs-section-note">The 12 built-in illustrations, chosen by name with <code>illustration="name"</code>. The same artwork is exported as <code>*Illustration</code> components in the icon pack (80px, own gradient, no <code>currentColor</code>).</p>
+          <div class="docs-demo">
+            <div class="docs-demo-stage" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;align-items:stretch;" data-zes-gallery></div>
+          </div>
+        </section>
+
+        <section class="docs-section">
+          <h2>Props</h2>
+          <table class="docs-props">
+            <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="docs-prop-name">illustration</td><td class="docs-prop-type">name | ReactNode | null | false</td><td>"emptyCloud"</td><td>One of the 12 names above, your own node, or <code>null</code>/<code>false</code> for the text-only layout. An unknown name renders nothing.</td></tr>
+              <tr><td class="docs-prop-name">title</td><td class="docs-prop-type">ReactNode</td><td>required</td><td>Bold 16px line: what happened or what is missing.</td></tr>
+              <tr><td class="docs-prop-name">description</td><td class="docs-prop-type">ReactNode</td><td>—</td><td>14px text: what the user can do. 260px wide next to an illustration, content-sized without one. <code>&lt;a&gt;</code> links take the link color.</td></tr>
+              <tr><td class="docs-prop-name">actions</td><td class="docs-prop-type">ReactNode</td><td>—</td><td>Usually a fragment of <code>Button</code>s, 12px apart (8px in the text-only layout).</td></tr>
+              <tr><td class="docs-prop-name">className</td><td class="docs-prop-type">string</td><td>—</td><td>Appended to the default classes. Other <code>&lt;div&gt;</code> props pass through.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/shell.js"></script>
+  <script src="zero-error-state.js"></script>
+</body>
+</html>

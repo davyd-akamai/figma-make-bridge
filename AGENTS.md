@@ -24,6 +24,14 @@ Rules for every component, new or changed:
   Tailwind imported before AND after figma-make-bridge/styles.css, at
   1200px and 800px. All four cases must give the same, correct result.
 
+## Handing a component over for review
+
+When a component (or change) is ready and you are waiting for the user to
+verify it, start the dev server (`npm run dev`) yourself and share the link
+(for example http://localhost:5173/) in the same message, with the name of
+the preview section to look at. Never ask the user to start it. If the port
+is taken, use another and say which. Stop only servers you started.
+
 ## Component done checklist
 
 A component is done only when all of these are in (for the user-approved version):

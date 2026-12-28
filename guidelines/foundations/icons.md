@@ -7,7 +7,7 @@ Read this before using any icon.
 - The pack has one React component per icon, exported from `figma-make-bridge` by name.
 - Only the icons listed below exist. Never hand-draw an icon inline. Never use another icon library.
 - All icons accept `size?: number` plus standard SVG props.
-- Icons render in `currentColor`. Color them by setting the text color of a parent (see foundations/colors.md). Never put a raw color on the icon.
+- Icons render in `currentColor` (except the `*Illustration` set). Color them by setting the text color of a parent (see foundations/colors.md). Never put a raw color on the icon.
 
 ## VERIFICATION STEP
 
@@ -38,6 +38,10 @@ Default size 12px:
 Default size 8px:
 
 `ResizeIcon` (resize grabber used inside `TextArea`; do not use as a standalone interface icon)
+
+Illustrations, default size 80px (two-tone gradient artwork for `ZeroErrorState`; they ignore `currentColor`):
+
+`EmptyCloudIllustration`, `ErrorCloudIllustration`, `TableAddIllustration`, `TableErrorIllustration`, `DocumentAddIllustration`, `DocumentErrorIllustration`, `SearchWideIllustration`, `SearchNarrowIllustration`, `ZeroActivityWideIllustration`, `ZeroActivityNarrowIllustration`, `NotificationsIllustration`, `BucketIllustration`. Prefer `<ZeroErrorState illustration="..." />` over using them directly (components/zero-error-state.md).
 
 Other sizes:
 

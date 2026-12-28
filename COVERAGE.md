@@ -15,7 +15,7 @@ _Last updated: 2026-12-28. Source: local `core-design-system/packages/cds-compon
 | checkbox | [Checkbox](components/Checkbox.tsx) | ✓ |  |
 | content-panel | [ContentPanel](components/ContentPanel.tsx) |  | Single panel only; no `content-panel-group`, no `stripe` |
 | drawer | [Drawer](components/Drawer.tsx) |  | Right side only |
-| icon | [Icons](components/icons/index.tsx) | Partial | 46 exact-vector icons |
+| icon | [Icons](components/icons/index.tsx) | Partial | 46 exact-vector icons + 12 gradient illustrations (`*Illustration`, for ZeroErrorState) |
 | modal | [Modal](components/Modal.tsx) | ✓ |  |
 | notification-banner | [NotificationBanner](components/NotificationBanner.tsx) | ✓ |  |
 | notification-toast | [Toast](components/Toast.tsx) | ✓ |  |
@@ -34,6 +34,7 @@ _Last updated: 2026-12-28. Source: local `core-design-system/packages/cds-compon
 | text-field | [TextField](components/TextField.tsx) | ✓ |  |
 | time-picker | [TimePicker](components/TimePicker.tsx) |  | `"HH:mm"` string value (no `Date`); 12h/24h, seconds, steps, `min`/`max`; no `tz` (a time-of-day string has no zone) |
 | tooltip | [Tooltip](components/Tooltip.tsx) | ✓ | Wraps its trigger; hover/focus, flips to fit; `arrow={false}` is Figma's "None"; no show-on-overflow-only mode |
+| zero-error-state | [ZeroErrorState](components/ZeroErrorState.tsx) |  | Layout derived from `illustration`/`actions` (no `type` prop); 12 built-in illustrations by name or your own node; no background of its own; CDS's 4 icon names replaced by Figma's 12 |
 
 Bridge-only (no CDS equivalent, built from Figma; Container is Code Connect ✓): Container, GlobalHeader, GlobalFooter, SystemBadge, DefaultCmPageTemplate.
 
@@ -45,7 +46,6 @@ Bridge-only (no CDS equivalent, built from Figma; Container is Code Connect ✓)
 | Date and time | date-picker | Not started |
 | Date and time | date-range | Not started |
 | Date and time | date-range-field | Not started |
-| Feedback and overlay | zero-error-state | Not started |
 
 ## Partial / internal
 
